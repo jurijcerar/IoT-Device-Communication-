@@ -7,9 +7,9 @@ import json
 
 
 # MQTT broker configuration
-MQTT_BROKER = "MQTT_IP"  # Localhost
+MQTT_BROKER = "127.0.0.1"  # Localhost
 MQTT_PORT = 1883           # Default MQTT port
-COAP_IP = "COAP_IP"
+COAP_IP = "192.168.0.52"
 
 # Initialize MQTT client
 mqtt_client = mqtt.Client()
@@ -26,9 +26,8 @@ class CoAPServer(Resource):
         try:
             payload = json.loads(data)
             measurement = payload.get("measurement", "unknown")
-            
-            topic = f"sensors/esp32/esp32/{measurement}"
-            mqtt_client.publish(topic, json.dumps(payload))
+            topic = f"sensors/CoAP/esp32/{measurement}"
+            mqtt_client.publish(topic, payload.get("value", "unknown"))
             print(f"Data forwarded to MQTT topic '{topic}'")
         except json.JSONDecodeError:
             print("Error: Invalid JSON format")
@@ -52,5 +51,7 @@ async def main():
 
     await asyncio.get_running_loop().create_future()
 
-if __name__ == "__main__":
+try:
     asyncio.run(main())
+except KeyboardInterrupt:
+    print("Closing CoAP server.")

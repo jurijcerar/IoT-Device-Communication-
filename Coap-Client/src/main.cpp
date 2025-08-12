@@ -2,11 +2,11 @@
 #include <coap-simple.h>
 
 // WiFi credentials
-const char* ssid = "SSID_FOR_WIFI";
-const char* password = "WIFI_PASSWORD";
+const char* ssid = "IoT2024";
+const char* password = "12345678";
 
 // CoAP server details
-IPAddress coapServer(192, 168, 00, 00); // Replace with your CoAP server's IP
+IPAddress coapServer(10, 3, 141, 1); // Replace with your CoAP server's IP
 const int coapPort = 5683;              // Standard CoAP port
 
 // CoAP class
