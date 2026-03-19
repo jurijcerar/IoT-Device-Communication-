@@ -1,4 +1,4 @@
-# IOT Sensor Bridge Demo
+# IoT Sensor Bridge Demo
 
 A multi-protocol IoT gateway that collects sensor data over **BLE** and **CoAP**, bridges everything through **MQTT**, and feeds it into a time-series stack (Telegraf → InfluxDB).
 
