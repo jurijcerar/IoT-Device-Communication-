@@ -1,0 +1,16 @@
+[Unit]
+Description=CoAP-to-MQTT bridge server
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/iot-sensor-bridge/coap-server
+ExecStart=/opt/iot-sensor-bridge/coap-server/venv/bin/python3 coap-server.py
+Restart=always
+RestartSec=10
+User=iot
+Environment=PYTHONUNBUFFERED=1
+# Override any of these defaults via /etc/default/iot-coap-server
+EnvironmentFile=-/etc/default/iot-coap-server
+
+[Install]
+WantedBy=multi-user.target

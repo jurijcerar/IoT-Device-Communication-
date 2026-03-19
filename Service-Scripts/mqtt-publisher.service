@@ -1,0 +1,17 @@
+[Unit]
+Description=BLE-to-MQTT bridge (BLE central scanner)
+After=network.target bluetooth.target
+Requires=bluetooth.target
+
+[Service]
+WorkingDirectory=/opt/iot-sensor-bridge/ble-central
+ExecStart=/usr/bin/python3 ble.py
+Restart=always
+RestartSec=10
+User=iot
+Environment=PYTHONUNBUFFERED=1
+# Override any of these defaults via /etc/default/iot-ble-central
+EnvironmentFile=-/etc/default/iot-ble-central
+
+[Install]
+WantedBy=multi-user.target
